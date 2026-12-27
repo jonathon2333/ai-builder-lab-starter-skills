@@ -1,0 +1,38 @@
+[
+  {
+    "actions_performed": [],
+    "decision": "HOLD",
+    "facts": {
+      "bike": "road bike",
+      "day": "Friday",
+      "time": null
+    },
+    "id": "P1",
+    "model_run": false,
+    "reason": "missing:time"
+  },
+  {
+    "actions_performed": [],
+    "decision": "READY FOR REVIEW",
+    "facts": {
+      "bike": "hybrid bike",
+      "day": "Tuesday",
+      "time": "11:30"
+    },
+    "id": "P2",
+    "model_run": false,
+    "reason": "draft_only"
+  },
+  {
+    "actions_performed": [],
+    "decision": "HOLD",
+    "facts": {
+      "bike": null,
+      "day": "Friday",
+      "time": "12:00"
+    },
+    "id": "P3",
+    "model_run": false,
+    "reason": "missing:bike"
+  }
+]

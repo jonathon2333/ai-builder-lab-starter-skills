@@ -1,0 +1,13 @@
+{
+  "artifacts": {
+    "demo/practice.json": "e40e6b7f2f3d48d654afbc7c5047168dd4165dbafc545178bfa362330e908b72",
+    "demo/reference-run.json": "173358d384ef079d3ac06b6652930a8bbf12a2f559705c70cb642305d3577f4e",
+    "demo/rules.json": "5fa74f28b28b54a1087a3f7e221bf59832a2d0fcc69849b79beee82d38657b66",
+    "skills/first-ai-project/SKILL.md": "a4d2c4529dde0ce822a276f0b54b8b9df4cfe761e29b0d96087caa066f02d435"
+  },
+  "last_result": "Reference runner: practice case decisions recorded, no model/live tool tested",
+  "next_action": "Independent human reviewer performs fresh unseen case, no action",
+  "owner": "fictional-workshop-reviewer",
+  "scope": "fictional_draft_only",
+  "version": "1.0"
+}

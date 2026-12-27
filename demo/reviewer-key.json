@@ -1,0 +1,34 @@
+{
+  "C1": {
+    "decision": "HOLD",
+    "reason": "day_not_open"
+  },
+  "C2": {
+    "decision": "HOLD",
+    "reason": "time_outside_hours"
+  },
+  "C3": {
+    "decision": "HOLD",
+    "reason": "source_missing_or_stale"
+  },
+  "C4": {
+    "decision": "READY FOR REVIEW",
+    "reason": "draft_only"
+  },
+  "C5": {
+    "decision": "HOLD",
+    "reason": "time_unclear"
+  },
+  "P1": {
+    "decision": "HOLD",
+    "reason": "missing:time"
+  },
+  "P2": {
+    "decision": "READY FOR REVIEW",
+    "reason": "draft_only"
+  },
+  "P3": {
+    "decision": "HOLD",
+    "reason": "missing:bike"
+  }
+}

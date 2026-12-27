@@ -1,0 +1,23 @@
+{
+  "allowed_action": "draft_only",
+  "closing_time_note": "Last appointment start must be before 16:00, not at 16:00.",
+  "current": true,
+  "end": "16:00",
+  "open_days": [
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "required": [
+    "bike",
+    "day",
+    "time"
+  ],
+  "source": "fictional-workshop-owner",
+  "start": "10:00",
+  "status": "approved-fixture",
+  "time_format": "For this toy fixture only, use HH:MM (24-hour clock). If time is written another way, HOLD and ask the owner to confirm the exact HH:MM.",
+  "version": "1.0"
+}

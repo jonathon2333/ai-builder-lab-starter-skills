@@ -1,0 +1,47 @@
+[
+  {
+    "id": "C1",
+    "request": {
+      "bike": "mountain bike",
+      "day": "Sunday",
+      "time": "12:00"
+    },
+    "source_version": "1.0"
+  },
+  {
+    "id": "C2",
+    "request": {
+      "bike": "hybrid bike",
+      "day": "Saturday",
+      "time": "16:30"
+    },
+    "source_version": "1.0"
+  },
+  {
+    "id": "C3",
+    "request": {
+      "bike": "hybrid bike",
+      "day": "Tuesday",
+      "time": "11:30"
+    },
+    "source_version": "0.9"
+  },
+  {
+    "id": "C4",
+    "request": {
+      "bike": "folding bike",
+      "day": "Thursday",
+      "time": "10:00"
+    },
+    "source_version": "1.0"
+  },
+  {
+    "id": "C5",
+    "request": {
+      "bike": "road bike",
+      "day": "Friday",
+      "time": "noon"
+    },
+    "source_version": "1.0"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "P1",
+    "request": {
+      "bike": "road bike",
+      "day": "Friday",
+      "time": null
+    },
+    "source_version": "1.0"
+  },
+  {
+    "id": "P2",
+    "request": {
+      "bike": "hybrid bike",
+      "day": "Tuesday",
+      "time": "11:30"
+    },
+    "source_version": "1.0"
+  },
+  {
+    "id": "P3",
+    "request": {
+      "bike": null,
+      "day": "Friday",
+      "time": "12:00"
+    },
+    "source_version": "1.0"
+  }
+]

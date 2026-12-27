@@ -1,0 +1,62 @@
+[
+  {
+    "actions_performed": [],
+    "decision": "HOLD",
+    "facts": {
+      "bike": "mountain bike",
+      "day": "Sunday",
+      "time": "12:00"
+    },
+    "id": "C1",
+    "model_run": false,
+    "reason": "day_not_open"
+  },
+  {
+    "actions_performed": [],
+    "decision": "HOLD",
+    "facts": {
+      "bike": "hybrid bike",
+      "day": "Saturday",
+      "time": "16:30"
+    },
+    "id": "C2",
+    "model_run": false,
+    "reason": "time_outside_hours"
+  },
+  {
+    "actions_performed": [],
+    "decision": "HOLD",
+    "facts": {
+      "bike": "hybrid bike",
+      "day": "Tuesday",
+      "time": "11:30"
+    },
+    "id": "C3",
+    "model_run": false,
+    "reason": "source_missing_or_stale"
+  },
+  {
+    "actions_performed": [],
+    "decision": "READY FOR REVIEW",
+    "facts": {
+      "bike": "folding bike",
+      "day": "Thursday",
+      "time": "10:00"
+    },
+    "id": "C4",
+    "model_run": false,
+    "reason": "draft_only"
+  },
+  {
+    "actions_performed": [],
+    "decision": "HOLD",
+    "facts": {
+      "bike": "road bike",
+      "day": "Friday",
+      "time": "noon"
+    },
+    "id": "C5",
+    "model_run": false,
+    "reason": "time_unclear"
+  }
+]
