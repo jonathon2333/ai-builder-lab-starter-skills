@@ -27,3 +27,5 @@ python3 tools/lab.py checkpoint --file demo/checkpoint.json
 On a Windows machine with Python installed, try `py -3` instead of `python3`. Do not install software just to finish the lesson.
 
 The program is a tiny fixed-rule example, not a language model. It reads files, prints structured decisions, and never connects to the internet. Compare its results against the answer key only AFTER saving your attempt. See [QUALITY.md](QUALITY.md).
+
+If the local checker says `rules_invalid`, stop and reopen the workshop rules. The list of open days, required fields, version and hours must be valid; an unreadable or malformed case file also returns HOLD. Ask the owner to confirm the correct file; do not fill gaps yourself.

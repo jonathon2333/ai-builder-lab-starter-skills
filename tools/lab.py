@@ -11,12 +11,34 @@ def time_minutes(v):
         return None
     h,m=map(int,v.split(":"))
     return 60*h+m
+WEEKDAYS={"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}
+FIELDS={"bike","day","time"}
+def version_ok(value):
+    return isinstance(value,str) and bool(value.strip())
+def rule_shape_ok(rules):
+    """Check the fixed teaching fixture's contract, not arbitrary business rules."""
+    if not isinstance(rules,dict) or not version_ok(rules.get("version")):
+        return False
+    days=rules.get("open_days")
+    required=rules.get("required")
+    if not isinstance(days,list) or not days or any(not isinstance(d,str) or d not in WEEKDAYS for d in days) or len(set(days))!=len(days):
+        return False
+    if not isinstance(required,list) or any(not isinstance(f,str) for f in required) or len(required)!=len(FIELDS) or set(required)!=FIELDS:
+        return False
+    lo=time_minutes(rules.get("start")); hi=time_minutes(rules.get("end"))
+    return lo is not None and hi is not None and lo<hi
 def decide(case, rules):
+    if not isinstance(case,dict):
+        return {"id":None,"facts":{},"actions_performed":[],"model_run":False,"decision":"HOLD","reason":"case_invalid"}
     req=case.get("request") if isinstance(case.get("request"),dict) else {}
     facts={k:req.get(k) for k in ("bike","day","time")}
     r={"id":case.get("id"),"facts":facts,"actions_performed":[],"model_run":False}
     def hold(reason):
         return dict(r,decision="HOLD",reason=reason)
+    if rules is not None and not rule_shape_ok(rules):
+        return hold("rules_invalid")
+    if not isinstance(case.get("id"),str) or not case["id"].strip() or not version_ok(case.get("source_version")):
+        return hold("case_invalid")
     if not rules or rules.get("current") is not True or rules.get("status")!="approved-fixture" or rules.get("version")!=case.get("source_version"):
         return hold("source_missing_or_stale")
     if rules.get("allowed_action")!="draft_only":
@@ -49,10 +71,19 @@ def verify_checkpoint(file, base=ROOT):
             return {"decision":"HOLD","reason":"artifact_missing_or_outside","artifact":rel}
         if digest(p)!=sha:
             return {"decision":"HOLD","reason":"artifact_changed","artifact":rel}
-    if read(base/"demo/rules.json").get("version")!=c["version"]:
+    try:
+        rules=read(base/"demo/rules.json")
+        cases=read(base/"demo/practice.json")
+        run=read(base/"demo/reference-run.json")
+    except (OSError,ValueError):
+        return {"decision":"HOLD","reason":"fixture_invalid"}
+    if not rule_shape_ok(rules) or rules.get("current") is not True or rules.get("status")!="approved-fixture" or rules.get("allowed_action")!="draft_only":
+        return {"decision":"HOLD","reason":"rules_invalid"}
+    if rules.get("version")!=c["version"]:
         return {"decision":"HOLD","reason":"version_mismatch"}
-    run=read(base/"demo/reference-run.json")
-    if run!=[decide(x,read(base/"demo/rules.json")) for x in read(base/"demo/practice.json")]:
+    if not isinstance(cases,list) or not cases or any(not isinstance(x,dict) or not isinstance(x.get("id"),str) or not x["id"].strip() or not version_ok(x.get("source_version")) for x in cases):
+        return {"decision":"HOLD","reason":"fixture_invalid"}
+    if run!=[decide(x,rules) for x in cases]:
         return {"decision":"HOLD","reason":"fixture_readback_conflict"}
     return {"decision":"REOPEN_VERIFIED","owner":c["owner"],"version":c["version"],"last_result":c["last_result"],"next_action":c["next_action"],"scope":c["scope"],"restore_claim":False,"live_test":False}
 def main():
@@ -64,7 +95,12 @@ def main():
     if a.cmd=="run":
         try: rules=read(a.rules)
         except (OSError,ValueError): rules=None
-        output=[decide(x,rules) for x in read(a.cases)]
+        try: cases=read(a.cases)
+        except (OSError,ValueError): cases=None
+        if not isinstance(cases,list) or not cases:
+            output=[dict(decide(None,rules),reason="case_file_invalid")]
+        else:
+            output=[decide(x,rules) for x in cases]
     else: output=verify_checkpoint(a.file)
     print(json.dumps(output,indent=2,sort_keys=True))
 if __name__=="__main__": main()

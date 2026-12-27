@@ -1,6 +1,6 @@
 # AI Builder Lab — Starter Skills
 
-**v0.1.0 · MIT starter library · 26 December 2026**
+**v0.1.1 · private review candidate · 27 December 2026**
 
 Build something small, test it, and teach someone else to use it. This is a companion practice library for people who are new to AI, not a replacement for the AI Builder Lab classroom.
 
@@ -44,7 +44,7 @@ python3 tools/lab.py run --cases demo/practice.json
 python3 tools/lab.py checkpoint --file demo/checkpoint.json
 ```
 
-On Windows, try `py -3` instead of `python3`. This program reads local files and prints structured decisions; it is a small deterministic reference, not an AI service. The [test receipt](TEST-RECEIPT.md) records 16 passing test methods including eight distinct fictional cases, file identity, mismatch and cold-copy checks. Three skill entrypoints passed structural validation. Read raw outputs: [practice](demo/reference-run.json), [challenge](demo/reference-challenge-run.json). Do not paste the reviewer key into a test chat.
+On Windows, try `py -3` instead of `python3`. This program reads local files and prints structured decisions; it is a small deterministic reference, not an AI service. The [test receipt](TEST-RECEIPT.md) records 26 passing test methods including eight distinct fictional cases, file identity, mismatch and cold-copy checks. Three skill entrypoints passed structural validation. Read raw outputs: [practice](demo/reference-run.json), [challenge](demo/reference-challenge-run.json). Do not paste the reviewer key into a test chat. A broken rule file (for example, a single text string instead of a list of open days) now returns HOLD; do not repair the rule by guessing. See the [observed before-and-after examples](demo/invalid-source-observed.json).
 
 **What these checks do not prove:** a real human learner has not completed the lab, no AI-provider workflow or free-plan access was tested, no external service was connected, no live business outcome or complete recovery was verified, and no course was edited. Do not promote a draft or an example into unattended automation.
 

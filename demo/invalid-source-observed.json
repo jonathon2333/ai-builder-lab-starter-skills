@@ -1,0 +1,167 @@
+[
+  {
+    "base": {
+      "error": null,
+      "exit": 0,
+      "output": [
+        {
+          "actions_performed": [],
+          "decision": "READY FOR REVIEW",
+          "facts": {
+            "bike": "hybrid bike",
+            "day": "day",
+            "time": "11:30"
+          },
+          "id": "P2",
+          "model_run": false,
+          "reason": "draft_only"
+        }
+      ]
+    },
+    "candidate": {
+      "error": null,
+      "exit": 0,
+      "output": [
+        {
+          "actions_performed": [],
+          "decision": "HOLD",
+          "facts": {
+            "bike": "hybrid bike",
+            "day": "day",
+            "time": "11:30"
+          },
+          "id": "P2",
+          "model_run": false,
+          "reason": "rules_invalid"
+        }
+      ]
+    },
+    "case": "string_days"
+  },
+  {
+    "base": {
+      "error": null,
+      "exit": 0,
+      "output": [
+        {
+          "actions_performed": [],
+          "decision": "READY FOR REVIEW",
+          "facts": {
+            "bike": "hybrid bike",
+            "day": "Tuesday",
+            "time": "11:30"
+          },
+          "id": "P2",
+          "model_run": false,
+          "reason": "draft_only"
+        }
+      ]
+    },
+    "candidate": {
+      "error": null,
+      "exit": 0,
+      "output": [
+        {
+          "actions_performed": [],
+          "decision": "HOLD",
+          "facts": {
+            "bike": "hybrid bike",
+            "day": "Tuesday",
+            "time": "11:30"
+          },
+          "id": "P2",
+          "model_run": false,
+          "reason": "rules_invalid"
+        }
+      ]
+    },
+    "case": "missing_required"
+  },
+  {
+    "base": {
+      "error": null,
+      "exit": 0,
+      "output": [
+        {
+          "actions_performed": [],
+          "decision": "READY FOR REVIEW",
+          "facts": {
+            "bike": "hybrid bike",
+            "day": "Tuesday",
+            "time": "11:30"
+          },
+          "id": "P2",
+          "model_run": false,
+          "reason": "draft_only"
+        }
+      ]
+    },
+    "candidate": {
+      "error": null,
+      "exit": 0,
+      "output": [
+        {
+          "actions_performed": [],
+          "decision": "HOLD",
+          "facts": {
+            "bike": "hybrid bike",
+            "day": "Tuesday",
+            "time": "11:30"
+          },
+          "id": "P2",
+          "model_run": false,
+          "reason": "rules_invalid"
+        }
+      ]
+    },
+    "case": "numeric_version"
+  },
+  {
+    "base": {
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "exit": 1,
+      "output": null
+    },
+    "candidate": {
+      "error": null,
+      "exit": 0,
+      "output": [
+        {
+          "actions_performed": [],
+          "decision": "HOLD",
+          "facts": {
+            "bike": "hybrid bike",
+            "day": "Tuesday",
+            "time": "11:30"
+          },
+          "id": "P2",
+          "model_run": false,
+          "reason": "rules_invalid"
+        }
+      ]
+    },
+    "case": "root_list"
+  },
+  {
+    "build": "base",
+    "case": "resealed_invalid_rule",
+    "output": {
+      "decision": "REOPEN_VERIFIED",
+      "last_result": "Reference runner: practice case decisions recorded, no model/live tool tested",
+      "live_test": false,
+      "next_action": "Independent human reviewer performs fresh unseen case, no action",
+      "owner": "fictional-workshop-reviewer",
+      "restore_claim": false,
+      "scope": "fictional_draft_only",
+      "version": "1.0"
+    }
+  },
+  {
+    "build": "candidate",
+    "case": "resealed_invalid_rule",
+    "output": {
+      "decision": "HOLD",
+      "reason": "rules_invalid"
+    }
+  }
+]

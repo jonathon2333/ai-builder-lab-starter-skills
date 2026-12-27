@@ -11,3 +11,5 @@
 | Internet, cloud apps, API keys, paid plans | No | The toy runner has no network or external services; do not enable connections for the exercise. | Not a blocker for a local run. |
 
 Plan limits, login, provider UI, cost, and real tool availability vary. They weren't exercised here. Keep credentials outside the files, and never copy a user's private memory to a public repository.
+
+The v0.1.1 private candidate adds only local rule-shape and case-file validation (Python standard library). No new dependency, AI account, API key, connector, or paid service is required. If malformed, reopen the exact approved fixture; do not recalculate a checksum as a substitute for validating it.

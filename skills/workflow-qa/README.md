@@ -25,6 +25,8 @@ python3 -m unittest discover -s tests -v
 python3 tools/lab.py run --cases demo/challenges.json
 ```
 
-[Actual challenge receipt](../../demo/reference-challenge-run.json) records the fixed-rule output; compare with the reviewer-only key afterward. The 16 included test methods and eight fixture cases passed in the local runs, but no AI response or human learner is graded by these tests. See the [full test receipt](../../TEST-RECEIPT.md) and [connections](../../CONNECTIONS.md).
+[Actual challenge receipt](../../demo/reference-challenge-run.json) records the fixed-rule output; compare with the reviewer-only key afterward. The 26 included test methods and eight fixture cases passed in the local runs, but no AI response or human learner is graded by these tests. See the [full test receipt](../../TEST-RECEIPT.md) and [connections](../../CONNECTIONS.md).
 
 Save the last safe rule and the next question with [Durable Project Handoffs](../durable-project-handoffs/README.md). Do not deploy or send anything because a toy test passed.
+
+For a new source-check exercise, compare [observed invalid-source examples](../../demo/invalid-source-observed.json). A broken list of weekdays or required facts is not a valid rule even if a draft looks plausible. The new reference checker holds these inputs; the examples are fictional software checks, not observed learner or model responses.
